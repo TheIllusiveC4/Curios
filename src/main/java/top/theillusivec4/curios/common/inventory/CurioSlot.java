@@ -34,6 +34,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.neoforged.neoforge.client.ClientTooltipFlag;
 import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
 import top.theillusivec4.curios.api.CuriosApi;
+import top.theillusivec4.curios.api.CuriosSlotTypes;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.extensions.ICurioSlotExtension;
 import top.theillusivec4.curios.api.type.ICurioSlot;
@@ -65,13 +66,13 @@ public class CurioSlot extends ResourceHandlerSlot implements ICurioSlot {
       boolean isCosmetic) {
     super(handler,
         (index1, resource, amount) -> handler.setStackInSlot(index1, resource.toStack(amount)),
-        index, xPosition, yPosition);
+        index, xPosition, yPosition, Section.EQUIPMENT);
     this.identifier = identifier;
     this.renderStatuses = renders;
     this.activeStatuses = actives;
     this.player = player;
     this.canToggleRender = canToggleRender;
-    ISlotType slotType = ISlotType.get(identifier);
+    ISlotType slotType = CuriosSlotTypes.getSlotType(identifier, player.level().isClientSide());
 
     if (slotType != null) {
       this.setBackground(slotType.getIcon());
@@ -83,10 +84,6 @@ public class CurioSlot extends ResourceHandlerSlot implements ICurioSlot {
   @Deprecated(forRemoval = true)
   public String getIdentifier() {
     return this.identifier;
-  }
-
-  public boolean canToggleRender() {
-    return this.canToggleRender;
   }
 
   public boolean isActiveState() {
@@ -104,10 +101,21 @@ public class CurioSlot extends ResourceHandlerSlot implements ICurioSlot {
 
   public SlotContext getSlotContext() {
     return new SlotContext(identifier, player, index, isCosmetic,
-        isCosmetic || this.getRenderStatus());
+        isCosmetic || this.isCurioRendering());
   }
 
-  public boolean getRenderStatus() {
+  @Override
+  public boolean isCurioActive() {
+    return this.isActiveState();
+  }
+
+  @Override
+  public boolean canToggleRendering() {
+    return this.canToggleRender;
+  }
+
+  @Override
+  public boolean isCurioRendering() {
 
     if (!this.canToggleRender) {
       return true;

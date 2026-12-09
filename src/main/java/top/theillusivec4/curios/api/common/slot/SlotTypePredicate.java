@@ -66,7 +66,7 @@ public record SlotTypePredicate(List<String> id,
       StreamCodec.composite(
           ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()),
           SlotTypePredicate::id,
-          ByteBufCodecs.fromCodec(MinMaxBounds.Ints.CODEC),
+          MinMaxBounds.Ints.STREAM_CODEC,
           SlotTypePredicate::size,
           DropRule.STREAM_CODEC.apply(ByteBufCodecs::optional),
           SlotTypePredicate::dropRule,

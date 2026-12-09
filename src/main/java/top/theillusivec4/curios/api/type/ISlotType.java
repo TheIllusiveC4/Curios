@@ -201,7 +201,7 @@ public interface ISlotType extends Comparable<ISlotType> {
   /**
    * The location of an image icon to use when specified image icons are null, missing, or invalid.
    */
-  Identifier GENERIC_ICON = CuriosResources.resource("textures/gui/generic_icon.png");
+  Identifier GENERIC_ICON = CuriosResources.resource("slot/empty_curio_slot");
 
   /**
    * The codec used for (de)serializing slot type data.

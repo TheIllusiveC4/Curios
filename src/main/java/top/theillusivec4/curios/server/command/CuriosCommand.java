@@ -29,16 +29,16 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
-import net.minecraft.commands.CommandBuildContext;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.commands.arguments.item.ItemArgument;
 import net.minecraft.commands.arguments.item.ItemInput;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.ItemStack;
@@ -55,11 +55,10 @@ public class CuriosCommand {
 
   private static final Identifier COMMAND = CuriosResources.resource("command");
 
-  public static void register(CommandDispatcher<CommandSourceStack> dispatcher,
-                              CommandBuildContext buildContext) {
+  public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 
     LiteralArgumentBuilder<CommandSourceStack> curiosCommand = Commands.literal("curios")
-        .requires(player -> player.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER));
+        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS));
 
     curiosCommand.then(Commands.literal("list").executes(context -> {
       Map<String, Set<String>> map = new HashMap<>();
@@ -78,25 +77,25 @@ public class CuriosCommand {
     }));
 
     curiosCommand.then(Commands.literal("replace").then(
-        Commands.argument("slot", CurioArgumentType.slot()).then(
-            Commands.argument("index", IntegerArgumentType.integer()).then(
+        Commands.argument("slot", CurioSlotArgument.curioSlot()).then(
+            Commands.argument("index", IntegerArgument.integer(0)).then(
                 Commands.argument("player", EntityArgument.player()).then(
                     Commands.literal("with").then(
-                        Commands.argument("item", ItemArgument.item(buildContext)).executes(
+                        Commands.argument("item", ItemArgument.item()).executes(
                                 context -> replaceItemForPlayer(context.getSource(),
                                     EntityArgument.getPlayer(context,
                                         "player"),
-                                    CurioArgumentType.getSlot(context,
+                                    CurioSlotArgument.getCurioSlot(context,
                                         "slot"),
                                     IntegerArgumentType.getInteger(context,
                                         "index"),
                                     ItemArgument.getItem(context, "item")))
                             .then(
-                                Commands.argument("count", IntegerArgumentType.integer()).executes(
+                                Commands.argument("count", IntegerArgument.integer(0)).executes(
                                     context -> replaceItemForPlayer(context.getSource(),
                                         EntityArgument.getPlayer(
                                             context, "player"),
-                                        CurioArgumentType.getSlot(
+                                        CurioSlotArgument.getCurioSlot(
                                             context, "slot"),
                                         IntegerArgumentType.getInteger(
                                             context, "index"),
@@ -106,41 +105,41 @@ public class CuriosCommand {
                                             context, "count"))))))))));
 
     curiosCommand.then(Commands.literal("set").then(
-        Commands.argument("slot", CurioArgumentType.slot()).then(
+        Commands.argument("slot", CurioSlotArgument.curioSlot()).then(
             Commands.argument("player", EntityArgument.player()).executes(
                 context -> setSlotsForPlayer(context.getSource(),
                     EntityArgument.getPlayer(context, "player"),
-                    CurioArgumentType.getSlot(context, "slot"), 1)).then(
-                Commands.argument("amount", IntegerArgumentType.integer()).executes(
+                    CurioSlotArgument.getCurioSlot(context, "slot"), 1)).then(
+                Commands.argument("amount", IntegerArgument.integer(0)).executes(
                     context -> setSlotsForPlayer(context.getSource(),
                         EntityArgument.getPlayer(context, "player"),
-                        CurioArgumentType.getSlot(context, "slot"),
+                        CurioSlotArgument.getCurioSlot(context, "slot"),
                         IntegerArgumentType.getInteger(context,
                             "amount")))))));
 
     curiosCommand.then(Commands.literal("add").then(
-        Commands.argument("slot", CurioArgumentType.slot()).then(
+        Commands.argument("slot", CurioSlotArgument.curioSlot()).then(
             Commands.argument("player", EntityArgument.player()).executes(
                 context -> growSlotForPlayer(context.getSource(),
                     EntityArgument.getPlayer(context, "player"),
-                    CurioArgumentType.getSlot(context, "slot"), 1)).then(
-                Commands.argument("amount", IntegerArgumentType.integer()).executes(
+                    CurioSlotArgument.getCurioSlot(context, "slot"), 1)).then(
+                Commands.argument("amount", IntegerArgument.integer(0)).executes(
                     context -> growSlotForPlayer(context.getSource(),
                         EntityArgument.getPlayer(context, "player"),
-                        CurioArgumentType.getSlot(context, "slot"),
+                        CurioSlotArgument.getCurioSlot(context, "slot"),
                         IntegerArgumentType.getInteger(context,
                             "amount")))))));
 
     curiosCommand.then(Commands.literal("remove").then(
-        Commands.argument("slot", CurioArgumentType.slot()).then(
+        Commands.argument("slot", CurioSlotArgument.curioSlot()).then(
             Commands.argument("player", EntityArgument.player()).executes(
                 context -> shrinkSlotForPlayer(context.getSource(),
                     EntityArgument.getPlayer(context, "player"),
-                    CurioArgumentType.getSlot(context, "slot"), 1)).then(
-                Commands.argument("amount", IntegerArgumentType.integer()).executes(
+                    CurioSlotArgument.getCurioSlot(context, "slot"), 1)).then(
+                Commands.argument("amount", IntegerArgument.integer(0)).executes(
                     context -> shrinkSlotForPlayer(context.getSource(),
                         EntityArgument.getPlayer(context, "player"),
-                        CurioArgumentType.getSlot(context, "slot"),
+                        CurioSlotArgument.getCurioSlot(context, "slot"),
                         IntegerArgumentType.getInteger(context,
                             "amount")))))));
 
@@ -148,19 +147,19 @@ public class CuriosCommand {
         Commands.argument("player", EntityArgument.player()).executes(
             context -> clearSlotsForPlayer(context.getSource(),
                 EntityArgument.getPlayer(context, "player"), "")).then(
-            Commands.argument("slot", CurioArgumentType.slot()).executes(
+            Commands.argument("slot", CurioSlotArgument.curioSlot()).executes(
                 context -> clearSlotsForPlayer(context.getSource(),
                     EntityArgument.getPlayer(context, "player"),
-                    CurioArgumentType.getSlot(context, "slot"))))));
+                    CurioSlotArgument.getCurioSlot(context, "slot"))))));
 
     curiosCommand.then(Commands.literal("drop").then(
         Commands.argument("player", EntityArgument.player()).executes(
             context -> dropSlotsForPlayer(context.getSource(),
                 EntityArgument.getPlayer(context, "player"), "")).then(
-            Commands.argument("slot", CurioArgumentType.slot()).executes(
+            Commands.argument("slot", CurioSlotArgument.curioSlot()).executes(
                 context -> dropSlotsForPlayer(context.getSource(),
                     EntityArgument.getPlayer(context, "player"),
-                    CurioArgumentType.getSlot(context, "slot"))))));
+                    CurioSlotArgument.getCurioSlot(context, "slot"))))));
 
     curiosCommand.then(Commands.literal("reset").then(
         Commands.argument("player", EntityArgument.player()).executes(

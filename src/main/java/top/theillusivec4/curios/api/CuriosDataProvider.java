@@ -39,9 +39,8 @@ import net.minecraft.data.tags.TagAppender;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.common.data.BlockTagCopyingItemTagProvider;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
+import net.neoforged.neoforge.common.data.ItemTagsProvider;
 import top.theillusivec4.curios.api.internal.CuriosServices;
 import top.theillusivec4.curios.api.type.data.IEntitiesData;
 import top.theillusivec4.curios.api.type.data.ISlotData;
@@ -67,11 +66,7 @@ public abstract class CuriosDataProvider implements DataProvider {
     this.slotsPathProvider =
         output.createPathProvider(PackOutput.Target.DATA_PACK, "curios/slots");
     this.registries = registries;
-    CuriosBlockTagsProvider blockTagsProvider =
-        new CuriosBlockTagsProvider(output, registries, modId);
-    this.itemTagsProvider =
-        new CuriosItemTagsProvider(output, registries, blockTagsProvider.contentsGetter(),
-                                   modId);
+    this.itemTagsProvider = new CuriosItemTagsProvider(output, registries, modId);
   }
 
   public abstract void generate(HolderLookup.Provider registries);
@@ -177,14 +172,14 @@ public abstract class CuriosDataProvider implements DataProvider {
     }
   }
 
-  private static class CuriosItemTagsProvider extends BlockTagCopyingItemTagProvider {
+  private static class CuriosItemTagsProvider extends ItemTagsProvider {
 
     CompletableFuture<HolderLookup.Provider> lookupProvider;
 
     public CuriosItemTagsProvider(PackOutput output,
                                   CompletableFuture<HolderLookup.Provider> lookupProvider,
-                                  CompletableFuture<TagLookup<Block>> blockTags, String modid) {
-      super(output, lookupProvider, blockTags, modid);
+                                  String modid) {
+      super(output, lookupProvider, modid);
       this.lookupProvider = lookupProvider;
     }
 

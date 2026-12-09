@@ -22,11 +22,13 @@ package top.theillusivec4.curios.client.screen;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.datafixers.util.Pair;
+import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.world.inventory.Slot;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
@@ -58,6 +60,29 @@ public class CuriosScreenEvents {
     }
   }
 
+  @SubscribeEvent(priority = EventPriority.LOW)
+  public void handleCuriosButtonOverlay(final ScreenEvent.MouseButtonPressed.Pre evt) {
+    Screen screen = evt.getScreen();
+
+    if (!CuriosClientConfig.CLIENT.enableButton.get()) {
+      return;
+    }
+
+    if (screen instanceof InventoryScreen || screen instanceof CreativeModeInventoryScreen) {
+
+      for (GuiEventListener child : screen.children()) {
+
+        if (child instanceof CuriosButton) {
+
+          if (child.mouseClicked(evt.getMouseButtonEvent(), evt.isDoubleClick())) {
+            evt.setCanceled(true);
+          }
+          return;
+        }
+      }
+    }
+  }
+
   @SubscribeEvent
   public void preMouseClick(final ScreenEvent.MouseButtonPressed.Pre evt) {
     boolean isLeftShiftDown = InputConstants.isKeyDown(InputConstants.KEY_LSHIFT);
@@ -69,7 +94,7 @@ public class CuriosScreenEvents {
       return;
     }
     Slot destroyItemSlot = gui.destroyItemSlot;
-    Slot slot = gui.getHoveredSlot();
+    Slot slot = gui.getRawHoveredSlot();
 
     if (destroyItemSlot != null && slot == destroyItemSlot) {
       ClientPacketDistributor.sendToServer(new CPacketDestroy());

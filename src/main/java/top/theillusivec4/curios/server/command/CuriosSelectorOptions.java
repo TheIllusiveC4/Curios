@@ -51,7 +51,7 @@ public class CuriosSelectorOptions {
   private static void curioArgument(EntitySelectorParser parser) throws CommandSyntaxException {
     StringReader reader = parser.getReader();
     boolean invert = parser.shouldInvertValue();
-    Tag tag = TagParser.create(NbtOps.INSTANCE).parseFully(reader);
+    Tag tag = TagParser.create(NbtOps.INSTANCE).parseAsArgument(reader);
 
     if (!(tag instanceof CompoundTag compoundtag)) {
       return;

@@ -48,7 +48,7 @@ java {
 neoForge {
     version = project.neoforge_version
     addModdingDependenciesTo sourceSets.test
-//    validateAccessTransformers = true
+    validateAccessTransformers = true
     accessTransformers.from "src/main/resources/META-INF/accesstransformer.cfg"
 
     runs {

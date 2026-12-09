@@ -15,4 +15,10 @@ public interface ICurioSlot {
   ICurioSlotExtension getSlotExtension();
 
   SlotContext getSlotContext();
+
+  boolean isCurioActive();
+
+  boolean isCurioRendering();
+
+  boolean canToggleRendering();
 }

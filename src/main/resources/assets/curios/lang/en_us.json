@@ -46,5 +46,6 @@
   "gui.curios.toggle.cosmetics": "Toggle Cosmetics",
   "gui.curios.page": "Page %d / %d",
   "curios.networking.failed": "Curios Networking Failure",
-  "curios.tooltip.inactive": "Inactive"
+  "curios.tooltip.inactive": "Inactive",
+  "narration.slot_group.curios": "Curios"
 }

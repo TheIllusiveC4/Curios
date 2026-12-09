@@ -22,15 +22,14 @@ package top.theillusivec4.curios.impl;
 
 import java.util.function.Supplier;
 import net.minecraft.advancements.triggers.CriterionTrigger;
-import net.minecraft.commands.synchronization.ArgumentTypeInfo;
-import net.minecraft.commands.synchronization.ArgumentTypeInfos;
-import net.minecraft.commands.synchronization.SingletonArgumentInfo;
+import net.minecraft.commands.arguments.SerializableArgument;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import top.theillusivec4.curios.api.CurioAttributeModifiers;
@@ -39,7 +38,7 @@ import top.theillusivec4.curios.api.internal.services.ICuriosRegistry;
 import top.theillusivec4.curios.common.capability.CurioInventory;
 import top.theillusivec4.curios.common.inventory.container.CuriosMenu;
 import top.theillusivec4.curios.common.util.EquipCurioTrigger;
-import top.theillusivec4.curios.server.command.CurioArgumentType;
+import top.theillusivec4.curios.server.command.CurioSlotArgument;
 
 public class CuriosRegistry implements ICuriosRegistry {
 
@@ -48,22 +47,18 @@ public class CuriosRegistry implements ICuriosRegistry {
           NeoForgeRegistries.Keys.ATTACHMENT_TYPES, CuriosResources.MOD_ID);
   private static final DeferredRegister<CriterionTrigger<?>> CRITERION_TRIGGERS =
       DeferredRegister.create(Registries.TRIGGER_TYPE, CuriosResources.MOD_ID);
-  private static final DeferredRegister<ArgumentTypeInfo<?, ?>> ARGUMENT_TYPES =
+  private static final DeferredRegister<SerializableArgument.Type<?>> ARGUMENT_TYPES =
       DeferredRegister.create(Registries.COMMAND_ARGUMENT_TYPE, CuriosResources.MOD_ID);
   private static final DeferredRegister<MenuType<?>> MENU_TYPES =
       DeferredRegister.create(Registries.MENU, CuriosResources.MOD_ID);
   private static final DeferredRegister<DataComponentType<?>> DATA_COMPONENTS =
       DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, CuriosResources.MOD_ID);
 
-  public static final Supplier<ArgumentTypeInfo<?, ?>> CURIO_SLOT_ARGUMENT =
-      ARGUMENT_TYPES.register("slot_type",
-                              () -> ArgumentTypeInfos.registerByClass(CurioArgumentType.class,
-                                                                      SingletonArgumentInfo.contextFree(
-                                                                          CurioArgumentType::slot)));
-
-  public static final Supplier<MenuType<CuriosMenu>> CURIO_MENU =
+  public static final DeferredHolder<MenuType<?>, MenuType<CuriosMenu>> CURIO_MENU =
       MENU_TYPES.register("curios_container",
                           () -> IMenuTypeExtension.create(CuriosMenu::new));
+  public static final Supplier<SerializableArgument.Type<CurioSlotArgument>> CURIO_SLOT_ARGUMENT =
+      ARGUMENT_TYPES.register("curio_slot", () -> CurioSlotArgument.TYPE);
   public static final Supplier<EquipCurioTrigger> EQUIP_TRIGGER =
       CRITERION_TRIGGERS.register("equip_curio", () -> EquipCurioTrigger.INSTANCE);
 

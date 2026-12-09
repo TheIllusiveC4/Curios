@@ -22,10 +22,10 @@ package top.theillusivec4.curios.client.screen.button;
 
 import javax.annotation.Nonnull;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.WidgetSprites;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
@@ -56,8 +56,7 @@ public class CosmeticButton extends ImageButton implements ICuriosWidget {
   }
 
   @Override
-  public void extractContents(@Nonnull GuiGraphicsExtractor guiGraphics, int x, int y,
-                              float partialTicks) {
+  public void extractContents(@Nonnull GuiGraphicsExtractor guiGraphics) {
     WidgetSprites sprites1;
 
     if (this.parentGui.getMenu().isViewingCosmetics) {
@@ -67,8 +66,8 @@ public class CosmeticButton extends ImageButton implements ICuriosWidget {
     }
     this.setX(this.parentGui.getLeftPos() - 27);
     this.setY(this.parentGui.getTopPos() - 18);
-    Identifier resourcelocation = sprites1.get(this.isActive(), this.isHoveredOrFocused());
-    guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, resourcelocation, this.getX(), this.getY(),
+    Identifier resourcelocation = sprites1.get(this.isActive(), this.isHovered() || this.isFocused());
+    guiGraphics.blitSprite(GuiPipeline.TEXTURED, resourcelocation, this.getX(), this.getY(),
                            this.width, this.height);
   }
 }

@@ -21,11 +21,8 @@ package top.theillusivec4.curiostest;
 
 import java.util.Collection;
 import java.util.List;
-import java.util.Set;
 import javax.annotation.Nonnull;
-import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.DataGenerator;
 import net.minecraft.data.advancements.AdvancementProvider;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
@@ -104,13 +101,11 @@ public class CuriosTest {
 
   private void gatherRegistries(final GatherDataRegistryEntriesEvent evt) {
     evt.gatherFor(MODID)
-            .add(Registries.ADVANCEMENT, new AdvancementProvider(List.of(CuriosGenerator::new)));
+        .add(Registries.ADVANCEMENT, new AdvancementProvider(List.of(CuriosGenerator::new)));
   }
 
   private void gatherData(final GatherDataEvent.Client evt) {
-    DataGenerator generator = evt.getGenerator();
-    generator.addProvider(true, new CuriosTestProvider(MODID, generator.getPackOutput(),
-        evt.getReloadableLookupProvider()));
+    evt.addProvider(packOutput -> new CuriosTestProvider(MODID, packOutput, evt.registries()));
   }
 
   private void registerCaps(final RegisterCapabilitiesEvent evt) {

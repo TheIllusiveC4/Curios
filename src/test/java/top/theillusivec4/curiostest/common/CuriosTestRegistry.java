@@ -37,10 +37,10 @@ public class CuriosTestRegistry {
 
   public static final DeferredItem<Item> RING =
       ITEMS.registerItem(CuriosTestIds.RING.identifier().getPath(), RingItem::new,
-          () -> new Item.Properties().stacksTo(1).durability(0));
+          () -> new Item.Properties().stacksTo(1));
   public static final DeferredItem<Item> AMULET =
       ITEMS.registerItem(CuriosTestIds.AMULET.identifier().getPath(), AmuletItem::new,
-          () -> new Item.Properties().stacksTo(1).durability(0));
+          () -> new Item.Properties().stacksTo(1));
   public static final DeferredItem<Item> CROWN =
       ITEMS.registerItem(CuriosTestIds.CROWN.identifier().getPath(), CrownItem::new,
           () -> new Item.Properties().stacksTo(1).durability(2000));

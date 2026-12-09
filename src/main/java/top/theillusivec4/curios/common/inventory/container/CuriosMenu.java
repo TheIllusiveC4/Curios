@@ -30,7 +30,6 @@ import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.util.Prediction;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -104,7 +103,7 @@ public class CuriosMenu extends AbstractCraftingMenu implements ICuriosMenu {
       int slotsOnPage = Math.min(maxSlotsPerPage, visibleSlots - startingIndex);
       int calculatedColumns = (int) Math.ceil((double) slotsOnPage / 8);
       int minimumColumns = Math.min(slotsOnPage, CuriosConfig.SERVER.minimumColumns.get());
-      columns = Mth.clamp(calculatedColumns, minimumColumns, 8);
+      columns = Math.clamp(calculatedColumns, minimumColumns, 8);
       this.panelWidth = 14 + 18 * columns;
     }
     this.slots.clear();
@@ -120,7 +119,7 @@ public class CuriosMenu extends AbstractCraftingMenu implements ICuriosMenu {
                                  8 + i * 18, resourcelocation));
     }
     this.addStandardInventorySlots(this.player.getInventory(), 8, 84);
-    this.addSlot(new Slot(this.player.getInventory(), 40, 77, 62) {
+    this.addSlot(new Slot(this.player.getInventory(), 40, 77, 62, Slot.Section.EQUIPMENT) {
 
       @Override
       public void setByPlayer(@Nonnull ItemStack newStack, @Nonnull ItemStack oldStack) {

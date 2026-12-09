@@ -64,8 +64,8 @@ public class CuriosButton extends ImageButton {
                 InventoryScreen inventoryScreen = new InventoryScreen(mc.player);
                 mc.mouseHandler.mouseGrabbed = false;
                 mc.gui.setScreen(inventoryScreen);
-                inventoryScreen.xMouse = curiosScreen.oldMouseX;
-                inventoryScreen.yMouse = curiosScreen.oldMouseY;
+//                inventoryScreen.xMouse = curiosScreen.oldMouseX;
+//                inventoryScreen.yMouse = curiosScreen.oldMouseY;
                 mc.player.inventoryMenu.setCarried(stack);
                 ClientPacketDistributor.sendToServer(new CPacketOpenVanilla(stack));
               } else {
@@ -85,8 +85,7 @@ public class CuriosButton extends ImageButton {
   }
 
   @Override
-  public void extractContents(@Nonnull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY,
-                           float partialTicks) {
+  public void extractContents(@Nonnull GuiGraphicsExtractor guiGraphics) {
     Pair<Integer, Integer> offsets =
         CuriosScreen.getButtonOffset(parentGui instanceof CreativeModeInventoryScreen);
     this.setX(parentGui.getLeftPos() + offsets.getFirst() + 2);
@@ -101,6 +100,6 @@ public class CuriosButton extends ImageButton {
         return;
       }
     }
-    super.extractContents(guiGraphics, mouseX, mouseY, partialTicks);
+    super.extractContents(guiGraphics);
   }
 }

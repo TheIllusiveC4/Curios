@@ -21,7 +21,6 @@
 package top.theillusivec4.curios.api.common.loot;
 
 import com.google.common.collect.ImmutableList;
-import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Lists;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -30,12 +29,14 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import javax.annotation.Nonnull;
 import net.minecraft.util.Util;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.RandomSource;
+import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.ItemStack;
@@ -85,8 +86,7 @@ public class SetCurioAttributesFunction extends LootItemConditionalFunction {
   }
 
   @Override
-  public void validate(@NonNull ValidationContext context) {
-    super.validate(context);
+  public void validateCustom(@NonNull ValidationContext context) {
     Validatable.validate(context, "modifiers", this.modifiers);
   }
 
@@ -251,6 +251,11 @@ public class SetCurioAttributesFunction extends LootItemConditionalFunction {
                 )
                 .apply(modifier, SetCurioAttributesFunction.Modifier::new)
         );
+
+    @Override
+    public @NonNull Set<ContextKey<?>> getRequiredParams() {
+      return Set.of();
+    }
 
     @Override
     public void validate(@NonNull ValidationContext context) {

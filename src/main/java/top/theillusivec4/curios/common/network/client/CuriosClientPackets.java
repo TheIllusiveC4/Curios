@@ -36,11 +36,11 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.NeoForge;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotContext;
+import top.theillusivec4.curios.api.client.ICuriosScreen;
 import top.theillusivec4.curios.api.event.SlotModifiersUpdatedEvent;
 import top.theillusivec4.curios.api.type.ICuriosMenu;
 import top.theillusivec4.curios.api.type.capability.ICurio;
 import top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler;
-import top.theillusivec4.curios.client.screen.CuriosScreen;
 import top.theillusivec4.curios.common.capability.CurioInventory;
 import top.theillusivec4.curios.common.data.CuriosSlotResources;
 import top.theillusivec4.curios.common.inventory.CurioStacksHandler;
@@ -82,8 +82,8 @@ public class CuriosClientPackets {
       }
     }
 
-    if (screen instanceof CuriosScreen) {
-      ((CuriosScreen) screen).updateRenderButtons();
+    if (screen instanceof ICuriosScreen curiosScreen) {
+      curiosScreen.updateSlots();
     }
   }
 
@@ -165,8 +165,8 @@ public class CuriosClientPackets {
                   curiosMenu.resetSlots();
                 }
 
-                if (mc.gui.screen() instanceof CuriosScreen screen) {
-                  screen.updateRenderButtons();
+                if (mc.gui.screen() instanceof ICuriosScreen screen) {
+                  screen.updateSlots();
                 }
               }
             });

@@ -25,10 +25,10 @@ import java.util.List;
 import javax.annotation.Nonnull;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -56,8 +56,7 @@ public class PageButton extends Button implements ICuriosWidget {
   }
 
   @Override
-  public void extractContents(@Nonnull GuiGraphicsExtractor guiGraphics, int x, int y,
-                              float partialTicks) {
+  public void extractContents(@Nonnull GuiGraphicsExtractor guiGraphics) {
     int xText = type == Type.NEXT ? 43 : 32;
     int yText = 25;
 
@@ -71,7 +70,7 @@ public class PageButton extends Button implements ICuriosWidget {
 
     if (!this.isActive()) {
       yText += 12;
-    } else if (this.isHoveredOrFocused()) {
+    } else if (this.isHovered() || this.isFocused()) {
       xText += 22;
     }
 
@@ -83,10 +82,10 @@ public class PageButton extends Button implements ICuriosWidget {
           ClientTooltipComponent.create(
               Component.translatable("gui.curios.page", currentPage, totalPages)
                   .getVisualOrderText()));
-      guiGraphics.tooltip(Minecraft.getInstance().font, tooltip, x, y,
-                          DefaultTooltipPositioner.INSTANCE, null, true);
+      guiGraphics.tooltip(Minecraft.getInstance().font, tooltip, guiGraphics.mouseX(), guiGraphics.mouseY(),
+                          DefaultTooltipPositioner.INSTANCE, null, 0);
     }
-    guiGraphics.blit(RenderPipelines.GUI_TEXTURED, CURIO_INVENTORY, this.getX(), this.getY(), xText,
+    guiGraphics.blit(GuiPipeline.TEXTURED, CURIO_INVENTORY, this.getX(), this.getY(), xText,
                      yText, this.width, this.height, 256, 256);
   }
 
