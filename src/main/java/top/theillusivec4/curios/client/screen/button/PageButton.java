@@ -20,15 +20,11 @@
 
 package top.theillusivec4.curios.client.screen.button;
 
-import java.util.ArrayList;
-import java.util.List;
 import javax.annotation.Nonnull;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -70,20 +66,18 @@ public class PageButton extends Button implements ICuriosWidget {
 
     if (!this.isActive()) {
       yText += 12;
-    } else if (this.isHovered() || this.isFocused()) {
+    } else if (this.isHighlighted()) {
       xText += 22;
     }
 
     if (this.isHovered()) {
-      List<ClientTooltipComponent> tooltip = new ArrayList<>();
       int currentPage = this.parentGui.getMenu().currentPage + 1;
       int totalPages = this.parentGui.getMenu().totalPages;
-      tooltip.add(
-          ClientTooltipComponent.create(
-              Component.translatable("gui.curios.page", currentPage, totalPages)
-                  .getVisualOrderText()));
-      guiGraphics.tooltip(Minecraft.getInstance().font, tooltip, guiGraphics.mouseX(), guiGraphics.mouseY(),
-                          DefaultTooltipPositioner.INSTANCE, null, 0);
+      guiGraphics.setTooltipForNextFrame(
+          Minecraft.getInstance().font,
+          Component.translatable("gui.curios.page", currentPage, totalPages),
+          guiGraphics.mouseX(),
+          guiGraphics.mouseY());
     }
     guiGraphics.blit(GuiPipeline.TEXTURED, CURIO_INVENTORY, this.getX(), this.getY(), xText,
                      yText, this.width, this.height, 256, 256);

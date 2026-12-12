@@ -22,6 +22,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import top.theillusivec4.curios.CuriosConstants;
@@ -30,14 +31,20 @@ import top.theillusivec4.curios.api.CuriosResources;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.SlotResult;
 import top.theillusivec4.curios.api.type.inventory.IDynamicStackHandler;
+import top.theillusivec4.curios.client.screen.CuriosScreen;
 import top.theillusivec4.curios.client.screen.CuriosScreenEvents;
+import top.theillusivec4.curios.impl.CuriosRegistry;
 import top.theillusivec4.curios.impl.CuriosClientExtensions;
 
 @Mod(value = CuriosConstants.MOD_ID, dist = Dist.CLIENT)
 public class CuriosClientMod {
 
+  private static final DependentDeferredRegister.MenuScreen MENU_SCREENS =
+      DependentDeferredRegister.createMenuScreens(CuriosConstants.MOD_ID);
+
   public CuriosClientMod(final IEventBus eventBus, final ModContainer modContainer) {
-    CuriosClientRegistry.init(eventBus);
+    MENU_SCREENS.register(eventBus);
+    MENU_SCREENS.registerScreen(CuriosRegistry.CURIO_MENU, CuriosScreen::new);
     eventBus.addListener(this::registerKeys);
     eventBus.addListener(this::setupClient);
     eventBus.addListener(this::addEntityLayers);

@@ -29,12 +29,12 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.neoforged.neoforge.client.ClientTooltipFlag;
 import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
 import top.theillusivec4.curios.api.CuriosApi;
-import top.theillusivec4.curios.api.CuriosSlotTypes;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.extensions.ICurioSlotExtension;
 import top.theillusivec4.curios.api.type.ICurioSlot;
@@ -66,13 +66,13 @@ public class CurioSlot extends ResourceHandlerSlot implements ICurioSlot {
       boolean isCosmetic) {
     super(handler,
         (index1, resource, amount) -> handler.setStackInSlot(index1, resource.toStack(amount)),
-        index, xPosition, yPosition, Section.EQUIPMENT);
+        index, xPosition, yPosition, Slot.Section.EQUIPMENT);
     this.identifier = identifier;
     this.renderStatuses = renders;
     this.activeStatuses = actives;
     this.player = player;
     this.canToggleRender = canToggleRender;
-    ISlotType slotType = CuriosSlotTypes.getSlotType(identifier, player.level().isClientSide());
+    ISlotType slotType = ISlotType.get(identifier);
 
     if (slotType != null) {
       this.setBackground(slotType.getIcon());
@@ -81,9 +81,8 @@ public class CurioSlot extends ResourceHandlerSlot implements ICurioSlot {
     this.isCosmetic = isCosmetic;
   }
 
-  @Deprecated(forRemoval = true)
-  public String getIdentifier() {
-    return this.identifier;
+  public boolean canToggleRender() {
+    return this.canToggleRender;
   }
 
   public boolean isActiveState() {
@@ -101,21 +100,10 @@ public class CurioSlot extends ResourceHandlerSlot implements ICurioSlot {
 
   public SlotContext getSlotContext() {
     return new SlotContext(identifier, player, index, isCosmetic,
-        isCosmetic || this.isCurioRendering());
+        isCosmetic || this.getRenderStatus());
   }
 
-  @Override
-  public boolean isCurioActive() {
-    return this.isActiveState();
-  }
-
-  @Override
-  public boolean canToggleRendering() {
-    return this.canToggleRender;
-  }
-
-  @Override
-  public boolean isCurioRendering() {
+  public boolean getRenderStatus() {
 
     if (!this.canToggleRender) {
       return true;

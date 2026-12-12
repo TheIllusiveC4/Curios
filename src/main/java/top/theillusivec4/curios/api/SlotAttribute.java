@@ -42,14 +42,13 @@ import top.theillusivec4.curios.api.internal.CuriosServices;
  */
 public class SlotAttribute extends Attribute {
 
-  private static final Map<String, Holder<? extends Attribute>> SLOT_ATTRIBUTES =
+  private static final Map<String, Holder<Attribute>> SLOT_ATTRIBUTES =
       new Object2ObjectArrayMap<>();
 
   private final String id;
 
-  @SuppressWarnings("unchecked")
   public static Holder<Attribute> getOrCreate(String id) {
-    return (Holder<Attribute>) SLOT_ATTRIBUTES.computeIfAbsent(
+    return SLOT_ATTRIBUTES.computeIfAbsent(
         id, (_) -> new Holder.Direct<>(new SlotAttribute(id), DataComponentMap.EMPTY));
   }
 
@@ -63,7 +62,7 @@ public class SlotAttribute extends Attribute {
   }
 
   public Identifier resourceLocation() {
-    return CuriosResources.resource(this.getIdentifier());
+    return CuriosResources.resource(this.id());
   }
 
   @Nonnull
@@ -80,11 +79,6 @@ public class SlotAttribute extends Attribute {
     Component valueComp = this.toValueComponent(modif.operation(), value, flag);
     MutableComponent comp = Component.translatable(key, valueComp, attrDesc).withStyle(color);
     return comp.append(this.getDebugInfo(modif, flag));
-  }
-
-  @Deprecated()
-  public String getIdentifier() {
-    return this.id;
   }
 
   public static final Codec<Holder<Attribute>> CODEC = CuriosServices.CODECS.slotAttributeCodec();

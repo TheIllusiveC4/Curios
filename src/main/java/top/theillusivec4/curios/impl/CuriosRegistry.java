@@ -38,7 +38,7 @@ import top.theillusivec4.curios.api.internal.services.ICuriosRegistry;
 import top.theillusivec4.curios.common.capability.CurioInventory;
 import top.theillusivec4.curios.common.inventory.container.CuriosMenu;
 import top.theillusivec4.curios.common.util.EquipCurioTrigger;
-import top.theillusivec4.curios.server.command.CurioSlotArgument;
+import top.theillusivec4.curios.server.command.CurioArgumentType;
 
 public class CuriosRegistry implements ICuriosRegistry {
 
@@ -54,11 +54,12 @@ public class CuriosRegistry implements ICuriosRegistry {
   private static final DeferredRegister<DataComponentType<?>> DATA_COMPONENTS =
       DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, CuriosResources.MOD_ID);
 
+  public static final DeferredHolder<SerializableArgument.Type<?>, SerializableArgument.Type<CurioArgumentType>> CURIO_SLOT_ARGUMENT =
+      ARGUMENT_TYPES.register("slot_type", () -> CurioArgumentType.TYPE);
+
   public static final DeferredHolder<MenuType<?>, MenuType<CuriosMenu>> CURIO_MENU =
       MENU_TYPES.register("curios_container",
                           () -> IMenuTypeExtension.create(CuriosMenu::new));
-  public static final Supplier<SerializableArgument.Type<CurioSlotArgument>> CURIO_SLOT_ARGUMENT =
-      ARGUMENT_TYPES.register("curio_slot", () -> CurioSlotArgument.TYPE);
   public static final Supplier<EquipCurioTrigger> EQUIP_TRIGGER =
       CRITERION_TRIGGERS.register("equip_curio", () -> EquipCurioTrigger.INSTANCE);
 

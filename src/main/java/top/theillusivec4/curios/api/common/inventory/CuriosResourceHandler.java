@@ -24,13 +24,13 @@ public class CuriosResourceHandler extends ItemStacksResourceHandler {
   @Override
   protected int getCapacity(int index, ItemResource resource) {
     Objects.checkIndex(index, this.size());
-    return this.curioStacks.getSlotLimit(index);
+    return this.curioStacks.getCapacityAsInt(index, resource);
   }
 
   @Override
   public boolean isValid(int index, ItemResource resource) {
     Objects.checkIndex(index, this.size());
-    return this.curioStacks.isItemValid(index, resource.toStack());
+    return this.curioStacks.isValid(index, resource);
   }
 
   @Override

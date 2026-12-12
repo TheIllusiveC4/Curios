@@ -46,7 +46,7 @@ public interface ICurioSlotWidget {
     public Tooltip forFilledSlot(@NonNull Slot slot, @NonNull ItemStack contents) {
       List<Component> tooltip = Screen.getTooltipFromItem(this.minecraft, contents);
 
-      if (slot instanceof ICurioSlot curioSlot && !curioSlot.isCurioActive()) {
+      if (slot instanceof ICurioSlot curioSlot && !curioSlot.isActiveState()) {
         tooltip.add(Component.empty());
         tooltip.add(
             Component.translatable("curios.tooltip.inactive").withStyle(ChatFormatting.RED));
@@ -70,7 +70,7 @@ public interface ICurioSlotWidget {
               Component.translatable("curios.cosmetic").withStyle(ChatFormatting.LIGHT_PURPLE));
         }
 
-        if (!curioSlot.isCurioActive()) {
+        if (!curioSlot.isActiveState()) {
           tooltip.add(
               Component.translatable("curios.tooltip.inactive").withStyle(ChatFormatting.RED));
         }

@@ -22,18 +22,23 @@ package top.theillusivec4.curios.client.screen;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.datafixers.util.Pair;
+import java.util.List;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.world.inventory.Slot;
-import net.neoforged.bus.api.EventPriority;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import top.theillusivec4.curios.client.CuriosKeyMappings;
 import top.theillusivec4.curios.client.screen.button.CuriosButton;
+import top.theillusivec4.curios.client.screen.button.ICuriosWidget;
 import top.theillusivec4.curios.common.network.client.CPacketDestroy;
+import top.theillusivec4.curios.common.network.client.CPacketOpenCurios;
 import top.theillusivec4.curios.config.CuriosClientConfig;
 
 public class CuriosScreenEvents {
@@ -53,43 +58,42 @@ public class CuriosScreenEvents {
       int x = offsets.getFirst();
       int y = offsets.getSecond();
       int size = isCreative ? 8 : 10;
-      int yOffset = isCreative ? 67 : 81;
+      int yOffset = isCreative ? 70 : 85;
       evt.addListener(
-          new CuriosButton(gui, gui.getLeftPos() + x - 2, gui.getTopPos() + y + yOffset, size, size,
+          new CuriosButton(gui, gui.getLeftPos() + x + 2, gui.getTopPos() + y + yOffset, size, size,
                            isCreative ? CuriosButton.SMALL : CuriosButton.BIG));
-    }
-  }
-
-  @SubscribeEvent(priority = EventPriority.LOW)
-  public void handleCuriosButtonOverlay(final ScreenEvent.MouseButtonPressed.Pre evt) {
-    Screen screen = evt.getScreen();
-
-    if (!CuriosClientConfig.CLIENT.enableButton.get()) {
-      return;
-    }
-
-    if (screen instanceof InventoryScreen || screen instanceof CreativeModeInventoryScreen) {
-
-      for (GuiEventListener child : screen.children()) {
-
-        if (child instanceof CuriosButton) {
-
-          if (child.mouseClicked(evt.getMouseButtonEvent(), evt.isDoubleClick())) {
-            evt.setCanceled(true);
-          }
-          return;
-        }
-      }
     }
   }
 
   @SubscribeEvent
   public void preMouseClick(final ScreenEvent.MouseButtonPressed.Pre evt) {
+    Screen screen = evt.getScreen();
+
+    // In MC 26.4, SlotGroup(EQUIPMENT) spans a bounding rectangle covering the player portrait
+    // and curio panel, so ContainerEventHandler.getChildAt() returns SlotGroup first and swallows
+    // clicks intended for CuriosButton / ICuriosWidget. Dispatch clicks to Curios widgets first.
+    if (screen instanceof InventoryScreen
+        || screen instanceof CreativeModeInventoryScreen
+        || screen instanceof CuriosScreen) {
+      boolean skipCuriosButton =
+          screen instanceof CreativeModeInventoryScreen creative && !creative.isInventoryOpen();
+
+      for (GuiEventListener child : List.copyOf(screen.children())) {
+        if ((child instanceof CuriosButton && !skipCuriosButton)
+            || child instanceof ICuriosWidget) {
+          if (child.mouseClicked(evt.getMouseButtonEvent(), evt.isDoubleClick())) {
+            evt.setCanceled(true);
+            return;
+          }
+        }
+      }
+    }
+
     boolean isLeftShiftDown = InputConstants.isKeyDown(InputConstants.KEY_LSHIFT);
     boolean isRightShiftDown = InputConstants.isKeyDown(InputConstants.KEY_RSHIFT);
     boolean isShiftDown = isLeftShiftDown || isRightShiftDown;
 
-    if (!(evt.getScreen() instanceof CreativeModeInventoryScreen gui) || !isShiftDown
+    if (!(screen instanceof CreativeModeInventoryScreen gui) || !isShiftDown
         || !gui.isInventoryOpen()) {
       return;
     }
@@ -98,6 +102,25 @@ public class CuriosScreenEvents {
 
     if (destroyItemSlot != null && slot == destroyItemSlot) {
       ClientPacketDistributor.sendToServer(new CPacketDestroy());
+    }
+  }
+
+  @SubscribeEvent
+  public void preKeyPressed(final ScreenEvent.KeyPressed.Pre evt) {
+    Screen screen = evt.getScreen();
+
+    if (((screen instanceof InventoryScreen inventory && !inventory.recipeBookComponent.isActive())
+            || (screen instanceof CreativeModeInventoryScreen creative && creative.isInventoryOpen()))
+        && CuriosKeyMappings.OPEN_CURIOS_INVENTORY.get()
+            .isActiveAndMatches(InputConstants.getKey(evt.getKeyEvent()))) {
+      Minecraft mc = Minecraft.getInstance();
+
+      if (mc.player != null && mc.getConnection() != null) {
+        ItemStack stack = mc.player.containerMenu.getCarried();
+        mc.player.containerMenu.setCarried(ItemStack.EMPTY);
+        ClientPacketDistributor.sendToServer(new CPacketOpenCurios(stack));
+        evt.setCanceled(true);
+      }
     }
   }
 }

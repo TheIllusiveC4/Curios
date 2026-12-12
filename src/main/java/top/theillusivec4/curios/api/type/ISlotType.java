@@ -67,9 +67,7 @@ public interface ISlotType extends Comparable<ISlotType> {
    *
    * @return the unique identifier for this slot type.
    */
-  default String getId() {
-    return this.getIdentifier();
-  }
+  String getId();
 
   /**
    * Gets the {@link Identifier} of the image icon for this slot type.
@@ -201,7 +199,7 @@ public interface ISlotType extends Comparable<ISlotType> {
   /**
    * The location of an image icon to use when specified image icons are null, missing, or invalid.
    */
-  Identifier GENERIC_ICON = CuriosResources.resource("slot/empty_curio_slot");
+  Identifier GENERIC_ICON = CuriosResources.resource("textures/gui/generic_icon.png");
 
   /**
    * The codec used for (de)serializing slot type data.
@@ -242,19 +240,4 @@ public interface ISlotType extends Comparable<ISlotType> {
     }
   }
 
-  // ============ DEPRECATED ==============
-
-  /**
-   * Gets the identifier for this slot type.
-   *
-   * <p>The identifier is unique to this slot type and is used to sort alphabetically when
-   * {@link #getOrder()} is equal to another slot type. This is also used for localization keys,
-   * in the format of `curios.identifier.x` where x is the identifier.
-   *
-   * @return the unique identifier for this slot type.
-   * @see #getId()
-   * @deprecated As of 1.21.4, replaced by {@link ISlotType#getId()} for a shortened alternative.
-   */
-  @Deprecated(since = "1.21.4")
-  String getIdentifier();
 }

@@ -12,13 +12,12 @@ public interface ICurioSlot {
     return this.getSlotContext().identifier();
   }
 
+  /**
+   * Whether the curio in this slot is currently active, i.e. its effects apply.
+   */
+  boolean isActiveState();
+
   ICurioSlotExtension getSlotExtension();
 
   SlotContext getSlotContext();
-
-  boolean isCurioActive();
-
-  boolean isCurioRendering();
-
-  boolean canToggleRendering();
 }

@@ -55,11 +55,6 @@ public final class SlotType implements ISlotType {
   }
 
   @Override
-  public String getIdentifier() {
-    return this.getId();
-  }
-
-  @Override
   public Identifier getIcon() {
     return this.icon;
   }

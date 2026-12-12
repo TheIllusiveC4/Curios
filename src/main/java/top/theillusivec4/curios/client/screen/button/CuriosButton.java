@@ -58,14 +58,12 @@ public class CuriosButton extends ImageButton {
               ItemStack stack = mc.player.containerMenu.getCarried();
               mc.player.containerMenu.setCarried(ItemStack.EMPTY);
 
-              if (parentGui instanceof CuriosScreen curiosScreen) {
+              if (parentGui instanceof CuriosScreen) {
                 mc.mouseHandler.mouseGrabbed = true;
                 mc.player.clientSideCloseContainer();
                 InventoryScreen inventoryScreen = new InventoryScreen(mc.player);
                 mc.mouseHandler.mouseGrabbed = false;
                 mc.gui.setScreen(inventoryScreen);
-//                inventoryScreen.xMouse = curiosScreen.oldMouseX;
-//                inventoryScreen.yMouse = curiosScreen.oldMouseY;
                 mc.player.inventoryMenu.setCarried(stack);
                 ClientPacketDistributor.sendToServer(new CPacketOpenVanilla(stack));
               } else {
@@ -73,7 +71,7 @@ public class CuriosButton extends ImageButton {
                 if (parentGui instanceof InventoryScreen inventory) {
                   RecipeBookComponent<?> recipeBookGui = inventory.recipeBookComponent;
 
-                  if (recipeBookGui.isVisible()) {
+                  if (recipeBookGui.isActive()) {
                     recipeBookGui.toggleVisibility();
                   }
                 }
@@ -82,6 +80,10 @@ public class CuriosButton extends ImageButton {
             }
           });
     this.parentGui = parentGui;
+
+    if (parentGui instanceof CreativeModeInventoryScreen gui) {
+      this.active = gui.isInventoryOpen();
+    }
   }
 
   @Override

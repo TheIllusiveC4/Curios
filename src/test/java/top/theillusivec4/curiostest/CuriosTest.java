@@ -101,11 +101,11 @@ public class CuriosTest {
 
   private void gatherRegistries(final GatherDataRegistryEntriesEvent evt) {
     evt.gatherFor(MODID)
-        .add(Registries.ADVANCEMENT, new AdvancementProvider(List.of(CuriosGenerator::new)));
+            .add(Registries.ADVANCEMENT, new AdvancementProvider(List.of(CuriosGenerator::new)));
   }
 
   private void gatherData(final GatherDataEvent.Client evt) {
-    evt.addProvider(packOutput -> new CuriosTestProvider(MODID, packOutput, evt.registries()));
+    evt.addProvider(packOutput -> new CuriosTestProvider(packOutput, evt.registries()));
   }
 
   private void registerCaps(final RegisterCapabilitiesEvent evt) {

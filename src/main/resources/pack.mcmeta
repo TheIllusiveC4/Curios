@@ -1,6 +1,7 @@
 {
     "pack": {
         "description": "Resources for Curios API",
-        "pack_format": 10
+        "min_format": 104,
+        "max_format": 129
     }
 }

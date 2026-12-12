@@ -48,6 +48,7 @@ public class CosmeticButton extends ImageButton implements ICuriosWidget {
     super(xIn, yIn, widthIn, heightIn, OFF,
           (button) -> {
             parentGui.getMenu().toggleCosmetics();
+            parentGui.updateRenderButtons();
             ClientPacketDistributor.sendToServer(
                 new CPacketToggleCosmetics(parentGui.getMenu().containerId));
           });
@@ -66,7 +67,7 @@ public class CosmeticButton extends ImageButton implements ICuriosWidget {
     }
     this.setX(this.parentGui.getLeftPos() - 27);
     this.setY(this.parentGui.getTopPos() - 18);
-    Identifier resourcelocation = sprites1.get(this.isActive(), this.isHovered() || this.isFocused());
+    Identifier resourcelocation = sprites1.get(this.isActive(), this.isHighlighted());
     guiGraphics.blitSprite(GuiPipeline.TEXTURED, resourcelocation, this.getX(), this.getY(),
                            this.width, this.height);
   }

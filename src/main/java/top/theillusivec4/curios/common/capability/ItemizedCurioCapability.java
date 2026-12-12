@@ -20,17 +20,12 @@
 
 package top.theillusivec4.curios.common.capability;
 
-import com.google.common.collect.Multimap;
 import java.util.List;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
-import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -122,12 +117,6 @@ public class ItemizedCurioCapability implements ICurio {
   @Override
   public CurioAttributeModifiers getDefaultCurioAttributeModifiers() {
     return this.curioItem.getDefaultCurioAttributeModifiers(this.getStack());
-  }
-
-  @Override
-  public Multimap<Holder<Attribute>, AttributeModifier> getAttributeModifiers(
-      SlotContext slotContext, Identifier id) {
-    return this.curioItem.getAttributeModifiers(slotContext, id, this.getStack());
   }
 
   @Override

@@ -20,7 +20,6 @@
 
 package top.theillusivec4.curios.api.type.capability;
 
-import com.google.common.collect.Multimap;
 import java.util.List;
 import java.util.function.BiConsumer;
 import javax.annotation.Nonnull;
@@ -28,7 +27,6 @@ import javax.annotation.Nullable;
 import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -182,25 +180,6 @@ public interface ICurioItem {
    */
   default CurioAttributeModifiers getDefaultCurioAttributeModifiers(ItemStack stack) {
     return defaultInstance.getDefaultCurioAttributeModifiers();
-  }
-
-  /**
-   * Retrieves a map of attribute modifiers for the curio.
-   * <br>
-   * Note that only the identifier is guaranteed to be present in the slot context. For instances
-   * where the ItemStack may not be in a curio slot, such as when retrieving item tooltips, the
-   * index is -1 and the wearer may be null.
-   *
-   * @param slotContext Context about the slot that the ItemStack is in
-   * @param id          Slot-unique id
-   * @return A map of attribute modifiers to apply
-   * @deprecated Use {@link ICurioItem#getDefaultCurioAttributeModifiers} instead to create default
-   * attribute modifiers for a curio item.
-   */
-  @Deprecated(forRemoval = true, since = "17.0.0")
-  default Multimap<Holder<Attribute>, AttributeModifier> getAttributeModifiers(
-      SlotContext slotContext, Identifier id, ItemStack stack) {
-    return defaultInstance.getAttributeModifiers(slotContext, id);
   }
 
   /**

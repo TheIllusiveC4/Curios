@@ -29,19 +29,16 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
 import javax.annotation.Nonnull;
 import net.minecraft.util.Util;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.RandomSource;
-import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
-import net.minecraft.world.level.storage.loot.LootContextUser;
 import net.minecraft.world.level.storage.loot.Validatable;
 import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
@@ -227,7 +224,7 @@ public class SetCurioAttributesFunction extends LootItemConditionalFunction {
    */
   public record Modifier(Identifier id, Holder<Attribute> attribute,
                          AttributeModifier.Operation operation, Holder<ContextFloatProvider> amount,
-                         List<SlotTypePredicate> slotTypePredicate) implements LootContextUser {
+                         List<SlotTypePredicate> slotTypePredicate) implements Validatable {
 
     public static final Codec<SetCurioAttributesFunction.Modifier> CODEC =
         RecordCodecBuilder.create(
@@ -253,13 +250,7 @@ public class SetCurioAttributesFunction extends LootItemConditionalFunction {
         );
 
     @Override
-    public @NonNull Set<ContextKey<?>> getRequiredParams() {
-      return Set.of();
-    }
-
-    @Override
     public void validate(@NonNull ValidationContext context) {
-      LootContextUser.super.validate(context);
       Validatable.validateHolder(context, "amount", this.amount);
     }
   }

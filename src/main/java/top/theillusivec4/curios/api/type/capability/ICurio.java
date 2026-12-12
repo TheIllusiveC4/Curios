@@ -20,25 +20,18 @@
 
 package top.theillusivec4.curios.api.type.capability;
 
-import com.google.common.collect.LinkedHashMultimap;
-import com.google.common.collect.Multimap;
 import java.util.List;
-import java.util.Map;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
-import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -48,11 +41,8 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.phys.Vec3;
 import top.theillusivec4.curios.api.CurioAttributeModifiers;
-import top.theillusivec4.curios.api.CuriosResources;
-import top.theillusivec4.curios.api.CuriosSlotTypes;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.common.DropRule;
-import top.theillusivec4.curios.api.type.ISlotType;
 
 public interface ICurio {
 
@@ -147,35 +137,7 @@ public interface ICurio {
    * @return The default curio attribute modifiers.
    */
   default CurioAttributeModifiers getDefaultCurioAttributeModifiers() {
-    Map<String, ISlotType> slots = CuriosSlotTypes.getItemSlotTypes(this.getStack(), true);
-    CurioAttributeModifiers.Builder builder = CurioAttributeModifiers.builder();
-
-    for (String slot : slots.keySet()) {
-      SlotContext slotContext = new SlotContext(slot, null, -1, false, true);
-      this.getAttributeModifiers(slotContext, CuriosResources.resource(slot))
-          .forEach((attributeHolder, attributeModifier) ->
-                       builder.addModifier(attributeHolder, attributeModifier, slot));
-    }
-    return builder.build();
-  }
-
-  /**
-   * Retrieves a map of attribute modifiers for the curio.
-   * <br>
-   * Note that only the identifier is guaranteed to be present in the slot context. For instances
-   * where the ItemStack may not be in a curio slot, such as when retrieving item tooltips, the
-   * index is -1 and the wearer may be null.
-   *
-   * @param slotContext Context about the slot that the ItemStack is in
-   * @param id          Slot-unique id
-   * @return A map of attribute modifiers to apply
-   * @deprecated Use {@link #getDefaultCurioAttributeModifiers()} instead to create default
-   *     attribute modifiers for a curio item.
-   */
-  @Deprecated(forRemoval = true)
-  default Multimap<Holder<Attribute>, AttributeModifier> getAttributeModifiers(
-      SlotContext slotContext, Identifier id) {
-    return LinkedHashMultimap.create();
+    return CurioAttributeModifiers.EMPTY;
   }
 
   /**

@@ -292,6 +292,7 @@ public interface ICurioRenderer {
     }
 
     @Override
+    @SuppressWarnings("unchecked")
     default <L extends LivingEntityRenderState, T extends EntityModel<? super L>> void render(
         ItemStack stack,
         SlotContext slotContext,

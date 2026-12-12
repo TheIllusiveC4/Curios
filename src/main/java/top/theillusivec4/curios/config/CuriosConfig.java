@@ -55,7 +55,7 @@ public class CuriosConfig {
               See documentation for syntax: https://docs.illusivesoulworks.com/curios/configuration#slot-configuration
               """)
           .translation(CONFIG_PREFIX + "slots")
-          .defineList("slots", List.of(), s -> s instanceof String);
+          .defineListAllowEmpty(List.of("slots"), List::of, () -> "", s -> s instanceof String);
 
       builder.build();
     }

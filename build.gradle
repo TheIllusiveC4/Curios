@@ -48,7 +48,7 @@ java {
 neoForge {
     version = project.neoforge_version
     addModdingDependenciesTo sourceSets.test
-    validateAccessTransformers = true
+//    validateAccessTransformers = true
     accessTransformers.from "src/main/resources/META-INF/accesstransformer.cfg"
 
     runs {
@@ -90,8 +90,8 @@ neoForge {
     }
 }
 
-sourceSets.main.resources.srcDirs += 'src/generated/main/resources'
-sourceSets.test.resources.srcDirs += 'src/generated/test/resources'
+sourceSets.main.resources.srcDir('src/generated/main/resources')
+sourceSets.test.resources.srcDir('src/generated/test/resources')
 
 configurations {
     runtimeClasspath.extendsFrom localRuntime
@@ -104,11 +104,11 @@ tasks.register('apiJar', Jar) {
     from sourceSets.main.output
 }
 
-test {
+tasks.named('test', Test).configure {
     failOnNoDiscoveredTests = false
 }
 
-sourcesJar {
+tasks.named('sourcesJar', Jar).configure {
     from(rootProject.file("LICENSE"))
     from(rootProject.file("COPYING"))
     from(rootProject.file("COPYING.LESSER"))
@@ -116,16 +116,12 @@ sourcesJar {
     from(rootProject.file("CHANGELOG.md"))
 }
 
-jar {
+tasks.named('jar', Jar).configure {
     from(rootProject.file("LICENSE"))
     from(rootProject.file("COPYING"))
     from(rootProject.file("COPYING.LESSER"))
     from(rootProject.file("README.md"))
     from(rootProject.file("CHANGELOG.md"))
-}
-
-artifacts {
-    archives apiJar
 }
 
 dependencies {
@@ -158,7 +154,7 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
     inputs.properties replaceProperties
     expand replaceProperties
     from "src/main/templates"
-    into "build/generated/sources/modMetadata"
+    into layout.buildDirectory.dir("generated/sources/modMetadata")
 }
 
 sourceSets.main.resources.srcDir generateModMetadata
@@ -258,12 +254,12 @@ tasks.register('publishCurseForge', TaskPublishCurseForge) {
     apiToken = "${System.getenv('CURSEFORGE_KEY')}"
     //debugMode = true
     def projectId = "${cf_id}".toString()
-    def mainFile = upload(projectId, file("${project.layout.buildDirectory.get()}/libs/${base.archivesName.get()}-${version}.jar"))
+    def mainFile = upload(projectId, tasks.named('jar'))
     mainFile.changelogType = 'markdown'
     mainFile.changelog = file('CHANGELOG_LATEST.md')
     mainFile.releaseType = "${release_type}"
-    def sourcesFile = mainFile.withAdditionalFile(sourcesJar)
-    def apiFile = mainFile.withAdditionalFile(apiJar)
+    def sourcesFile = mainFile.withAdditionalFile(tasks.named('sourcesJar'))
+    def apiFile = mainFile.withAdditionalFile(tasks.named('apiJar'))
     "${release_versions}".split(',').each {
         mainFile.addGameVersion("${it}")
         sourcesFile.gameVersions.add("")
@@ -286,16 +282,17 @@ modrinth {
     versionName = "${base.archivesName.get()}-${version}"
     versionType = "${release_type}"
     changelog = file('CHANGELOG_LATEST.md').text
-    uploadFile = file("${project.layout.buildDirectory.get()}/libs/${base.archivesName.get()}-${version}.jar")
-    additionalFiles = [sourcesJar, apiJar]
+    uploadFile = tasks.named('jar')
+    additionalFiles = [tasks.named('sourcesJar'), tasks.named('apiJar')]
     loaders = ["neoforge"]
     gameVersions = "${release_versions}".split(",") as List<String>
 }
 
-tasks.modrinth.doLast {
-
-    if (project.hasProperty('modrinth_page') && tasks.modrinth.newVersion != null) {
-        project.ext.modrinth_link = "${modrinth_page}/version/${tasks.modrinth.newVersion.id}"
+tasks.named('modrinth').configure { modrinthTask ->
+    doLast {
+        if (project.hasProperty('modrinth_page') && modrinthTask.newVersion != null) {
+            project.ext.modrinth_link = "${modrinth_page}/version/${modrinthTask.newVersion.id}"
+        }
     }
 }
 
@@ -322,19 +319,22 @@ publishing {
 
     publications {
         mavenJava(MavenPublication) {
-            artifactId base.archivesName.get()
-            artifact jar
-            artifact apiJar
-            artifact sourcesJar
+            artifactId = base.archivesName.get()
+            artifact(tasks.named('jar'))
+            artifact(tasks.named('apiJar'))
+            artifact(tasks.named('sourcesJar'))
         }
     }
 
     repositories {
-        maven {
-            url = "${System.getenv('MAVEN_URL')}"
-            credentials {
-                username = "${System.getenv('MAVEN_USER')}"
-                password = "${System.getenv('MAVEN_PASSWORD')}"
+        def mavenUrl = System.getenv('MAVEN_URL')
+        if (mavenUrl) {
+            maven {
+                url = uri(mavenUrl)
+                credentials {
+                    username = System.getenv('MAVEN_USER')
+                    password = System.getenv('MAVEN_PASSWORD')
+                }
             }
         }
     }

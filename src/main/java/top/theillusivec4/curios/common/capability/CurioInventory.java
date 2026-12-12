@@ -42,6 +42,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.attachment.IAttachmentHolder;
 import net.neoforged.neoforge.common.util.ValueIOSerializable;
+import net.neoforged.neoforge.transfer.item.ItemResource;
 import top.theillusivec4.curios.api.CuriosResources;
 import top.theillusivec4.curios.api.CuriosSlotTypes;
 import top.theillusivec4.curios.api.SlotResult;
@@ -128,7 +129,7 @@ public class CurioInventory implements ValueIOSerializable {
 
           if (!prevStack.isEmpty()) {
 
-            if (curioStacksHandler.getStacks().isItemValid(index, prevStack)) {
+            if (curioStacksHandler.getStacks().isValid(index, ItemResource.of(prevStack))) {
               curioStacksHandler.getStacks().setStackInSlot(index, prevStack);
             } else {
               this.invalidStacks.add(prevStack);
@@ -139,7 +140,7 @@ public class CurioInventory implements ValueIOSerializable {
 
           if (!prevCosmetic.isEmpty()) {
 
-            if (curioStacksHandler.getStacks().isItemValid(index, prevCosmetic)) {
+            if (curioStacksHandler.getStacks().isValid(index, ItemResource.of(prevCosmetic))) {
               curioStacksHandler
                   .getCosmeticStacks()
                   .setStackInSlot(
