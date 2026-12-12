@@ -60,7 +60,7 @@ public abstract class CuriosDataProvider implements DataProvider {
 
   public CuriosDataProvider(PackOutput output,
                             CompletableFuture<HolderLookup.Provider> registries) {
-    this.modId = output.getModIdOrDefault();
+    this.modId = output.getModIdOrThrow();
     this.entitiesPathProvider =
         output.createPathProvider(PackOutput.Target.DATA_PACK, "curios/entities");
     this.slotsPathProvider =
