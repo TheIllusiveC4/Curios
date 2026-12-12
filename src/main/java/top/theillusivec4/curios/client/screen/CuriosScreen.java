@@ -446,6 +446,13 @@ public class CuriosScreen extends AbstractRecipeBookScreen<CuriosMenu>
     if (this.recipeBookComponent.isVisible() && slotWidget instanceof ICurioSlotWidget) {
       return null;
     }
+
+    // Workaround for curio slots that were removed by slot modifier changes but are still
+    // present in the menu until the next sync, which would otherwise be hoverable/clickable
+    if (slotWidget != null && slotWidget.slot() instanceof CurioSlot curioSlot
+        && curioSlot.getSlotIndex() >= curioSlot.getResourceHandler().size()) {
+      return null;
+    }
     return slotWidget;
   }
 
