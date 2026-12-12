@@ -15,10 +15,9 @@ import top.theillusivec4.curiostest.common.CuriosTestIds;
 public class CuriosTestProvider extends CuriosDataProvider {
 
   public CuriosTestProvider(
-      String modId,
       PackOutput output,
       CompletableFuture<HolderLookup.Provider> registries) {
-    super(modId, output, registries);
+    super(output, registries);
   }
 
   @Override

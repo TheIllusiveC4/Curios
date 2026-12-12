@@ -58,9 +58,9 @@ public abstract class CuriosDataProvider implements DataProvider {
   private final Map<String, IEntitiesData> entitiesBuilders = new ConcurrentHashMap<>();
   private final CuriosItemTagsProvider itemTagsProvider;
 
-  public CuriosDataProvider(String modId, PackOutput output,
+  public CuriosDataProvider(PackOutput output,
                             CompletableFuture<HolderLookup.Provider> registries) {
-    this.modId = modId;
+    this.modId = output.getModIdOrDefault();
     this.entitiesPathProvider =
         output.createPathProvider(PackOutput.Target.DATA_PACK, "curios/entities");
     this.slotsPathProvider =
