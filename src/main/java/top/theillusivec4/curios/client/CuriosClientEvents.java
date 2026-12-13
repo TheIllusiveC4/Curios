@@ -207,7 +207,7 @@ public class CuriosClientEvents {
       slotsTooltip.append(type);
     }
     Item.TooltipContext context = evt.getContext();
-    List<Component> toAdd = new ArrayList<>(List.of(slotsTooltip));
+    List<Component> toAdd = List.of(slotsTooltip);
     evt.getToolTip()
         .addAll(
             1,
