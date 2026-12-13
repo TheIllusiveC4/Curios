@@ -123,9 +123,12 @@ public class CuriosClientEvents {
 
   @SubscribeEvent
   public void onClientTick(ClientTickEvent.Post evt) {
+    Minecraft mc = Minecraft.getInstance();
 
-    if (CuriosKeyMappings.OPEN_CURIOS_INVENTORY.get().consumeClick() && Minecraft.getInstance()
-        .isWindowActive()) {
+    if (CuriosKeyMappings.OPEN_CURIOS_INVENTORY.get().consumeClick()
+        && mc.isWindowActive()
+        && mc.player != null
+        && mc.getConnection() != null) {
       ClientPacketDistributor.sendToServer(new CPacketOpenCurios(ItemStack.EMPTY));
     }
   }
