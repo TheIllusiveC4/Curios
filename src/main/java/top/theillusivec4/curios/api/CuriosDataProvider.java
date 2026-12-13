@@ -58,15 +58,15 @@ public abstract class CuriosDataProvider implements DataProvider {
   private final Map<String, IEntitiesData> entitiesBuilders = new ConcurrentHashMap<>();
   private final CuriosItemTagsProvider itemTagsProvider;
 
-  public CuriosDataProvider(String modId, PackOutput output,
+  public CuriosDataProvider(PackOutput output,
                             CompletableFuture<HolderLookup.Provider> registries) {
-    this.modId = modId;
+    this.modId = output.getModIdOrThrow();
     this.entitiesPathProvider =
         output.createPathProvider(PackOutput.Target.DATA_PACK, "curios/entities");
     this.slotsPathProvider =
         output.createPathProvider(PackOutput.Target.DATA_PACK, "curios/slots");
     this.registries = registries;
-    this.itemTagsProvider = new CuriosItemTagsProvider(output, registries, modId);
+    this.itemTagsProvider = new CuriosItemTagsProvider(output, registries);
   }
 
   public abstract void generate(HolderLookup.Provider registries);
@@ -161,9 +161,8 @@ public abstract class CuriosDataProvider implements DataProvider {
   private static class CuriosBlockTagsProvider extends BlockTagsProvider {
 
     public CuriosBlockTagsProvider(PackOutput output,
-                                   CompletableFuture<HolderLookup.Provider> lookupProvider,
-                                   String modId) {
-      super(output, lookupProvider, modId);
+                                   CompletableFuture<HolderLookup.Provider> lookupProvider) {
+      super(output, lookupProvider);
     }
 
     @Override
@@ -177,9 +176,8 @@ public abstract class CuriosDataProvider implements DataProvider {
     CompletableFuture<HolderLookup.Provider> lookupProvider;
 
     public CuriosItemTagsProvider(PackOutput output,
-                                  CompletableFuture<HolderLookup.Provider> lookupProvider,
-                                  String modid) {
-      super(output, lookupProvider, modid);
+                                  CompletableFuture<HolderLookup.Provider> lookupProvider) {
+      super(output, lookupProvider);
       this.lookupProvider = lookupProvider;
     }
 
