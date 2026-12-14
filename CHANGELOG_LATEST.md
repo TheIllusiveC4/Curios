@@ -4,16 +4,8 @@ to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 This is a copy of the changelog for the most recent version. For the full version history,
 go [here](https://github.com/TheIllusiveC4/Curios/blob/26.x/CHANGELOG.md).
 
-## [16.0.0+26.2] - 2026.07.20
+## [16.0.1+26.2] - 2026.12.13
 
-### Changed
-- [API] `top.theillusivec4.curios.api.event.DropRulesEvent#getOverrides()` refactored `net.minecraft.util.Tuple`
-  return type to `com.mojang.datafixers.util.Pair`
-- Cleaned up mixin debug logs
-- Updated to Minecraft 26.2
-
-### Removed
-- [API] Removed deprecated methods in `top.theillusivec4.curios.api.client.ICurioRenderer` that took a
-  `MultiBufferSource` parameter:
-  - `render` (use the `SubmitNodeCollector` replacement method)
-  - `renderModel`
+### Fixed
+- Fixed `/reload` command failing to populate slot data
+- Fixed transient ItemStack desyncs causing client disconnects (thanks lynnpye!) [#643](https://github.com/TheIllusiveC4/Curios/pull/643)
