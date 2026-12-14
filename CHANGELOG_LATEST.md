@@ -4,10 +4,8 @@ to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 This is a copy of the changelog for the most recent version. For the full version history,
 go [here](https://github.com/TheIllusiveC4/Curios/blob/26.x/CHANGELOG.md).
 
-## [18.0.0-beta+26.4] - 2026.12.11
-### Added
-- [API] `client.ICurioSlotWidget` - interface for curio slot widgets used in menus and a helper for default tooltips
-- [API] `client.ICuriosScreen#updateSlots` - triggers a client-side update for all slots in the screen
-- [API] `type.ICurioSlot` - `isCurioActive`, `isCurioRendering`, `canToggleRendering` - getters for accessing curio slot states
+## [18.0.0-beta.2+26.4] - 2026.12.13
 ### Changed
-- Updated to Minecraft 26.4
+- Added defensive guard against slot modifier desyncs in the Curios screen (thanks Daniel2M35!) [#673](https://github.com/TheIllusiveC4/Curios/pull/673)
+- Updated datagen to adapt to changes from NeoForge 26.4.0.24-beta (thanks gigaherz!) [#672](https://github.com/TheIllusiveC4/Curios/pull/672)
+- Updated required NeoForge >=26.4.0.25-beta

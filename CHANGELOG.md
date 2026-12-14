@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 to [Semantic Versioning](http://semver.org/spec/v2.0.0.html). Prior to version 5.2.0, this projected
 used [Forge Recommended Versioning](https://mcforge.readthedocs.io/en/latest/conventions/versioning/).
 
+## [18.0.0-beta.2+26.4] - 2026.12.13
+### Changed
+- Added defensive guard against slot modifier desyncs in the Curios screen (thanks Daniel2M35!) [#673](https://github.com/TheIllusiveC4/Curios/pull/673)
+- Updated datagen to adapt to changes from NeoForge 26.4.0.24-beta (thanks gigaherz!) [#672](https://github.com/TheIllusiveC4/Curios/pull/672)
+- Updated required NeoForge >=26.4.0.25-beta
+
 ## [18.0.0-beta+26.4] - 2026.12.11
 ### Added
 - [API] `client.ICurioSlotWidget` - interface for curio slot widgets used in menus and a helper for default tooltips
