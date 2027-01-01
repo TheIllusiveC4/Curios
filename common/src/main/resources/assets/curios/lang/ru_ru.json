@@ -1,5 +1,5 @@
 {
-  "curios.name": "Curios",
+  "curios.name": "Любопытство",
   "curios.slot": "Слот",
   "curios.tooltip.slot": "Слот:",
   "curios.cosmetic": "Косметический",
@@ -40,7 +40,11 @@
   "curios.modifiers.charm": "Когда надето в качестве амулета:",
   "curios.modifiers.hands": "Когда на руках:",
   "curios.modifiers.bracelet": "Когда надето в качестве браслета:",
-  "key.curios.category": "Curios",
+  "key.curios.category": "Любопытство",
   "key.curios.open.desc": "Открыть/Закрыть инвентарь Curios",
-  "gui.curios.toggle": "Переключить видимость"
+  "gui.curios.toggle": "Переключить видимость",
+  "curios.networking.failed": "Сетевой провал Curios",
+  "gui.curios.toggle.cosmetics": "Тоггл косметика",
+  "curios.tooltip.inactive": "Неактивный слот",
+  "gui.curios.page": "Страница %d / %d"
 }
